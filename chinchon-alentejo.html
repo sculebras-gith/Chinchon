@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinchón · Alentejo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cork-deep:#7A2E18;
+    --cork:#B4562F;
+    --cork-light:#D97B3F;
+    --wheat:#E3BC63;
+    --wheat-soft:#F3E3BC;
+    --olive:#6E7B45;
+    --olive-deep:#485330;
+    --cal:#FBF5E9;
+    --cal-2:#EFE4CE;
+    --ink:#2E2416;
+    --ink-soft:#6B5B44;
+    --azulejo:#2F5D8C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Outfit',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cal);
+    background-image:linear-gradient(180deg,#CFE0E4 0%,#EDE2C4 24%,var(--cal) 48%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- HERO ---------- */
+  header.hero{position:relative;padding:26px 4px 18px;text-align:center}
+  .scene{position:relative;width:100%;height:118px;border-radius:20px;overflow:hidden;
+    box-shadow:0 12px 30px -14px rgba(122,46,24,.5);margin-bottom:18px}
+  .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--cork);font-weight:600;margin-bottom:2px}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.4rem,9vw,3.6rem);
+    line-height:.94;letter-spacing:-.01em;color:var(--ink)}
+  h1 em{font-style:italic;font-weight:400;color:var(--cork)}
+  .sub{margin-top:6px;font-size:.95rem;color:var(--ink-soft);font-weight:500}
+  .limit-chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    background:#fff;border:1.5px solid var(--cal-2);border-radius:999px;
+    padding:5px 8px 5px 14px;font-size:.86rem;font-weight:600;color:var(--ink-soft);
+    box-shadow:0 4px 12px -8px rgba(122,46,24,.4)}
+  .limit-chip input{width:52px;border:none;background:var(--cal);border-radius:999px;
+    padding:5px 8px;font-family:inherit;font-weight:700;font-size:.9rem;color:var(--ink);
+    text-align:center}
+  .limit-chip input:focus{outline:2px solid var(--olive);outline-offset:1px}
+
+  /* ---------- SECTION LABEL ---------- */
+  .lbl{display:flex;align-items:baseline;gap:12px;margin:30px 2px 14px}
+  .lbl h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;color:var(--ink)}
+  .lbl p{font-size:.82rem;color:var(--ink-soft)}
+
+  /* ---------- MONTADO ---------- */
+  .montado{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .sobreiro{position:relative;height:210px;border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#DDE9E0 0%,#F1E4C3 52%,var(--wheat) 100%);
+    border:1.5px solid rgba(255,255,255,.6);
+    box-shadow:0 10px 24px -16px rgba(122,46,24,.6);
+    display:flex;flex-direction:column;align-items:center;
+    transition:transform .18s ease}
+  .sobreiro:hover{transform:translateY(-3px)}
+  .bark{position:absolute;left:0;right:0;bottom:0;height:0%;
+    background:linear-gradient(180deg,var(--cork-light) 0%,var(--cork) 55%,var(--cork-deep) 100%);
+    transition:height .7s cubic-bezier(.22,1,.36,1)}
+  .bark .edge{position:absolute;top:-11px;left:0;width:100%;height:12px;display:block}
+  .sobreiro .name{position:relative;z-index:3;margin-top:12px;font-weight:700;font-size:.95rem;
+    color:var(--ink);max-width:100%;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sobreiro .crown{position:absolute;top:8px;right:9px;z-index:4;font-size:1.05rem;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+  .placa{position:relative;z-index:3;margin-top:auto;margin-bottom:auto;
+    background:#fff;border-radius:14px;min-width:58px;padding:7px 10px;text-align:center;
+    box-shadow:0 6px 16px -6px rgba(122,46,24,.55);border:2px solid rgba(255,255,255,.9)}
+  .placa .pts{font-family:'Fraunces',serif;font-weight:900;font-size:1.7rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .placa .of{font-size:.6rem;color:var(--ink-soft);margin-top:1px;letter-spacing:.04em}
+  .sobreiro .status{position:relative;z-index:3;margin-bottom:11px;font-size:.72rem;font-weight:600;
+    padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.8);color:var(--olive-deep)}
+  .sobreiro.out .status{background:var(--cork-deep);color:#fff}
+  .sobreiro.out .placa .pts{color:var(--cork-deep)}
+  .sobreiro.lead{outline:2.5px solid var(--olive);outline-offset:0}
+
+  /* ---------- CARD ---------- */
+  .card{background:#fff;border-radius:20px;padding:6px 6px 10px;margin-top:2px;
+    box-shadow:0 14px 34px -20px rgba(122,46,24,.55);border:1.5px solid rgba(255,255,255,.7);overflow:hidden}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;min-width:620px}
+  thead th{font-size:.82rem;font-weight:600;color:var(--ink);padding:12px 6px 10px;text-align:center;
+    border-bottom:2px solid var(--cal-2)}
+  thead th.rnd{width:64px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding-left:14px}
+  tbody td{padding:4px 6px;text-align:center;border-bottom:1px solid var(--cal)}
+  tbody td.rnd{text-align:left;padding-left:14px;font-weight:600;color:var(--ink-soft);font-size:.86rem;white-space:nowrap}
+  tbody tr:nth-child(even){background:#FDF8ED}
+  .cell{width:52px;padding:8px 4px;text-align:center;border:1.5px solid transparent;border-radius:9px;
+    font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);background:var(--cal);
+    font-variant-numeric:tabular-nums}
+  .cell:focus{outline:none;border-color:var(--olive);background:#fff}
+  .cellwrap{display:inline-flex;align-items:center;gap:3px}
+  .cellwrap .cell{width:44px}
+  .pm{width:24px;height:36px;border:1.5px solid var(--cal-2);background:#fff;border-radius:8px;
+    color:var(--olive);font-family:inherit;font-weight:700;font-size:1rem;line-height:1;cursor:pointer;padding:0;
+    transition:background .12s ease,transform .1s ease}
+  .pm:hover{border-color:var(--olive)}
+  .pm:active{transform:translateY(1px)}
+  .pm.on{background:var(--cork);color:#fff;border-color:var(--cork)}
+  .newrow td{padding-top:9px;padding-bottom:9px;background:#EFF1E2}
+  .newrow .cell{background:#fff;border-color:var(--cal-2)}
+  tfoot td{padding:13px 6px;text-align:center;font-family:'Fraunces',serif;font-weight:900;font-size:1.15rem;
+    color:var(--ink);border-top:2px solid var(--cal-2);font-variant-numeric:tabular-nums}
+  tfoot td.rnd{text-align:left;padding-left:14px;font-family:'Outfit';font-size:.72rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  tfoot td.out{color:var(--cork-deep)}
+
+  /* ---------- ACTIONS ---------- */
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  button{font-family:inherit;font-weight:600;font-size:.92rem;cursor:pointer;border-radius:12px;
+    padding:12px 20px;border:1.5px solid transparent;transition:transform .12s ease,box-shadow .2s ease}
+  button:active{transform:translateY(1px)}
+  .btn-add{background:var(--olive);color:#fff;box-shadow:0 8px 18px -8px rgba(110,123,69,.9);flex:1;min-width:160px}
+  .btn-add:hover{background:var(--olive-deep)}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border-color:var(--cal-2)}
+  .btn-ghost:hover{background:#fff;color:var(--ink)}
+  .btn-danger{background:transparent;color:var(--cork-deep);border-color:rgba(122,46,24,.35)}
+  .btn-danger:hover{background:var(--cork-deep);color:#fff;border-color:var(--cork-deep)}
+  button:focus-visible,.cell:focus-visible,.limit-chip input:focus-visible{outline:2.5px solid var(--azulejo);outline-offset:2px}
+
+  /* ---------- WINNER ---------- */
+  .winner{margin-top:18px;background:linear-gradient(100deg,var(--wheat),#F0D693);
+    border-radius:16px;padding:16px 20px;text-align:center;color:#5A3E12;
+    box-shadow:0 12px 26px -14px rgba(227,188,99,.9);display:none}
+  .winner.show{display:block}
+  .winner strong{font-family:'Fraunces',serif;font-weight:900;font-size:1.35rem}
+
+  .hint{font-size:.78rem;color:var(--ink-soft);margin-top:14px;text-align:center}
+
+  @media(max-width:700px){
+    .montado{grid-template-columns:repeat(3,1fr);gap:6px}
+    .sobreiro{height:186px}
+    .placa .pts{font-size:1.4rem}
+    .sobreiro .name{font-size:.82rem}
+    .lbl{flex-direction:column;gap:2px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 800 118" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#A8CBD4"/><stop offset="1" stop-color="#E7DDBE"/>
+          </linearGradient>
+          <linearGradient id="planG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E3BC63"/><stop offset="1" stop-color="#C79A45"/>
+          </linearGradient>
+          <linearGradient id="soilG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#B4562F"/><stop offset="1" stop-color="#7A2E18"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="118" fill="url(#sky)"/>
+        <circle cx="672" cy="36" r="24" fill="#F0C75A" opacity=".95"/>
+        <circle cx="672" cy="36" r="36" fill="#F0C75A" opacity=".18"/>
+        <!-- rolling wheat plain -->
+        <path d="M0,62 Q180,44 380,60 T800,54 L800,84 L0,84 Z" fill="url(#planG)"/>
+        <path d="M0,78 Q200,66 420,77 T800,74 L800,118 L0,118 Z" fill="url(#soilG)"/>
+        <!-- montado: cork oaks with stripped trunks -->
+        <g transform="translate(120,52)">
+          <ellipse cx="0" cy="0" rx="34" ry="19" fill="#6E7B45"/>
+          <ellipse cx="-14" cy="6" rx="20" ry="12" fill="#5C6A3A"/>
+          <rect x="-3.5" y="14" width="7" height="26" fill="#B4562F"/>
+          <rect x="-3.5" y="14" width="7" height="9" fill="#4A3524"/>
+        </g>
+        <g transform="translate(300,60)">
+          <ellipse cx="0" cy="0" rx="26" ry="15" fill="#6E7B45"/>
+          <rect x="-3" y="11" width="6" height="21" fill="#B4562F"/>
+          <rect x="-3" y="11" width="6" height="7" fill="#4A3524"/>
+        </g>
+        <g transform="translate(520,58)">
+          <ellipse cx="0" cy="0" rx="30" ry="17" fill="#5C6A3A"/>
+          <rect x="-3" y="12" width="6" height="23" fill="#B4562F"/>
+          <rect x="-3" y="12" width="6" height="8" fill="#4A3524"/>
+        </g>
+        <!-- monte alentejano: whitewashed house with yellow trim -->
+        <g transform="translate(660,64)">
+          <rect x="0" y="0" width="54" height="26" fill="#FBF5E9"/>
+          <rect x="0" y="22" width="54" height="4" fill="#E3BC63"/>
+          <path d="M-4,0 L27,-11 L58,0 Z" fill="#B4562F"/>
+          <rect x="38" y="-19" width="7" height="19" fill="#FBF5E9"/>
+          <rect x="10" y="10" width="8" height="16" fill="#2F5D8C"/>
+        </g>
+      </svg>
+    </div>
+    <div class="kicker">Alentejo · Portugal</div>
+    <h1>Chinch<em>ó</em>n</h1>
+    <p class="sub">Cada uno tiene su alcornoque. Los puntos descorchan el tronco: quien menos corcho pierda, gana.</p>
+    <label class="limit-chip">Se pierde al llegar a
+      <input id="limit" type="number" inputmode="numeric" min="10" step="10" value="100">
+    </label>
+  </header>
+
+  <div class="lbl">
+    <h2>El montado</h2>
+    <p>Va ganando quien conserve más corteza.</p>
+  </div>
+  <div class="montado" id="montado"></div>
+
+  <div class="winner" id="winner" aria-live="polite"></div>
+
+  <div class="lbl"><h2>Rondas</h2><p>Toca una casilla para corregirla.</p></div>
+  <div class="card">
+    <div class="tblwrap">
+      <table id="scoretable">
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot><tr id="totals"></tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-add" id="addBtn">＋ Añadir ronda</button>
+    <button class="btn-ghost" id="undoBtn">↺ Deshacer última</button>
+    <button class="btn-danger" id="resetBtn">Nueva partida</button>
+  </div>
+  <p class="hint">¿Cerró alguien con chinchón? Escribe <strong>10</strong> y pulsa <strong>±</strong> para dejarlo en −10. La partida se guarda sola.</p>
+
+</div>
+
+<script>
+const PLAYERS = ["Jim-Cris","María","Javier","Carlota","Miguel","Val-Simón"];
+const KEY = "chinchon:alentejo:v1";
+const EDGE = '<svg class="edge" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0,7 Q12,1 24,7 T48,6 T72,8 T96,5 T120,7 V12 H0 Z" fill="#D97B3F"/></svg>';
+
+let state = { limit:100, rounds:[] };
+
+/* ---------- persistence (window.storage + localStorage fallback) ---------- */
+async function load(){
+  try{
+    const r = await Promise.race([
+      window.storage.get(KEY),
+      new Promise((_,rej)=> setTimeout(()=>rej(new Error("timeout")),1500))
+    ]);
+    if(r && r.value){
+      const s = JSON.parse(r.value);
+      if(s && Array.isArray(s.rounds)){ state = s; return true; }
+    }
+  }catch(e){ /* fall through to localStorage */ }
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s && Array.isArray(s.rounds)){ state = s; return true; }
+    }
+  }catch(e){ /* no storage available: session only */ }
+  return false;
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  try{ if(window.storage && window.storage.set) window.storage.set(KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ---------- derived ---------- */
+function totals(){
+  return PLAYERS.map((_,i)=> state.rounds.reduce((a,r)=> a + (Number(r[i])||0), 0));
+}
+function leaderIndex(t){
+  let best=-1, bestVal=Infinity;
+  t.forEach((v,i)=>{ if(v < state.limit && v < bestVal){ bestVal=v; best=i; } });
+  return best;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const t = totals();
+  const lead = leaderIndex(t);
+  const alive = t.filter(v=> v < state.limit).length;
+
+  const montado = document.getElementById("montado");
+  montado.innerHTML = "";
+  PLAYERS.forEach((name,i)=>{
+    const val = t[i];
+    const out = val >= state.limit;
+    const ratio = Math.max(0, Math.min(1, val/state.limit));
+    const remain = state.limit - val;
+    const c = document.createElement("div");
+    c.className = "sobreiro" + (out?" out":"") + (i===lead?" lead":"");
+    c.innerHTML =
+      (i===lead?'<span class="crown" title="Va ganando">🌳</span>':'') +
+      '<div class="bark" style="height:'+(ratio*100).toFixed(1)+'%">'+EDGE+'</div>' +
+      '<div class="name">'+name+'</div>' +
+      '<div class="placa"><div class="pts">'+val+'</div><div class="of">de '+state.limit+'</div></div>' +
+      '<div class="status">'+(out?'Descorchado':(i===lead?'Va ganando':'faltan '+remain))+'</div>';
+    montado.appendChild(c);
+  });
+
+  const head = document.getElementById("head");
+  head.innerHTML = '<th class="rnd">Ronda</th>' + PLAYERS.map(n=>'<th>'+n+'</th>').join("");
+
+  const rows = document.getElementById("rows");
+  rows.innerHTML = "";
+  state.rounds.forEach((r,ri)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td class="rnd">'+(ri+1)+'</td>' + PLAYERS.map((_,pi)=>{
+      const cv = r[pi]??0;
+      return '<td><span class="cellwrap"><input class="cell" type="number" inputmode="numeric" value="'+cv+'" data-r="'+ri+'" data-p="'+pi+'"><button type="button" class="pm'+(cv<0?' on':'')+'" tabindex="-1" title="Cambiar signo">±</button></span></td>';
+    }).join("");
+    rows.appendChild(tr);
+  });
+  const nr = document.createElement("tr");
+  nr.className = "newrow";
+  nr.innerHTML = '<td class="rnd">Nueva</td>' + PLAYERS.map((_,pi)=>
+    '<td><span class="cellwrap"><input class="cell newcell" type="number" inputmode="numeric" placeholder="0" data-new="'+pi+'"><button type="button" class="pm" tabindex="-1" title="Cambiar signo">±</button></span></td>'
+  ).join("");
+  rows.appendChild(nr);
+
+  const foot = document.getElementById("totals");
+  foot.innerHTML = '<td class="rnd">Total</td>' + t.map(v=>
+    '<td class="'+(v>=state.limit?'out':'')+'">'+v+'</td>'
+  ).join("");
+
+  rows.querySelectorAll(".cell:not(.newcell)").forEach(inp=>{
+    inp.addEventListener("change", e=>{
+      const ri=+e.target.dataset.r, pi=+e.target.dataset.p;
+      state.rounds[ri][pi] = parseInt(e.target.value||"0",10) || 0;
+      save(); render();
+    });
+  });
+
+  rows.querySelectorAll(".pm").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const input = btn.closest(".cellwrap").querySelector(".cell");
+      const v = -(parseInt(input.value||"0",10) || 0);
+      input.value = v!==0 ? v : "";
+      btn.classList.toggle("on", v<0);
+      input.dispatchEvent(new Event("change"));
+    });
+  });
+
+  const win = document.getElementById("winner");
+  if(state.rounds.length>0 && alive<=1){
+    const idx = t.findIndex(v=> v<state.limit);
+    if(idx>=0){ win.innerHTML = '🏆 Gana <strong>'+PLAYERS[idx]+'</strong> — ¡otra ronda en el Alentejo!'; win.classList.add("show"); }
+    else{ win.classList.remove("show"); }
+  }else{ win.classList.remove("show"); }
+}
+
+/* ---------- actions ---------- */
+function addRound(){
+  const inputs = document.querySelectorAll(".newcell");
+  const row = Array.from(inputs).map(i=> parseInt(i.value||"0",10) || 0);
+  state.rounds.push(row);
+  save(); render();
+}
+function undo(){
+  if(state.rounds.length===0) return;
+  state.rounds.pop(); save(); render();
+}
+function reset(){
+  if(state.rounds.length>0 && !confirm("¿Empezar una partida nueva? Se borra el marcador actual.")) return;
+  state.rounds = []; save(); render();
+}
+
+document.getElementById("addBtn").addEventListener("click", addRound);
+document.getElementById("undoBtn").addEventListener("click", undo);
+document.getElementById("resetBtn").addEventListener("click", reset);
+document.getElementById("limit").addEventListener("change", e=>{
+  const v = parseInt(e.target.value||"100",10);
+  state.limit = (v>=10? v : 100);
+  e.target.value = state.limit;
+  save(); render();
+});
+
+/* ---------- init: draw first, hydrate after ---------- */
+render();
+(async ()=>{
+  const ok = await load();
+  if(ok){ document.getElementById("limit").value = state.limit; render(); }
+})();
+</script>
+</body>
+</html>
